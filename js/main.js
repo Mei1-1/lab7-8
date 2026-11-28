@@ -16,7 +16,7 @@ const noteBtn = document.querySelector("#noteBtn");
 
 function toggleHideNote() {
   const note = document.querySelector("#note");
-  const shown = noteBtn.getAttribute("class") !== "d-none";
+  const shown = note.getAttribute("class") !== "d-none";
   note.setAttribute("class", shown ? "d-none" : "hiiii");
   noteBtn.textContent = shown ? "Show note" : "Hide note";
   noteBtn.setAttribute("aria-pressed", shown);
