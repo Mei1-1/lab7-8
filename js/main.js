@@ -51,6 +51,41 @@ if (themeBtn) {
 // - Save buttons toggle is-saved, the text Save / Saved and aria-pressed.
 //   #savedCount always shows how many items are saved.
 
+function priceLabel(price) {
+  if (price === 0) return "Free";
+  else if (price < 5) return "Under $5";
+  else return `$${price}`;
+}
+
+function cardHTML(item) {
+  return `
+    <div class="col-12 md:col-6 lg:col-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h2 class="h5">${item.title}</h2>
+          <p>${item.category}</p>
+          <p>${priceLabel(item.price)}</p>
+          <button type="button" class="save-btn" data-id="${item.id}" aria-pressed="false">Save</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+const list = document.querySelector("#tourList");
+const savedCount = document.querySelector("#savedCount");
+
+list.innerHTML = items.map(cardHTML).join("");
+
+list.addEventListener("click", (event) => {
+  const btn = event.target.closest(".save-btn");
+  if (!btn) return;
+  const isSaved = btn.classList.toggle("is-saved");
+  btn.textContent = isSaved ? "Saved" : "Save";
+  btn.setAttribute("aria-pressed", String(isSaved));
+  savedCount.textContent = list.querySelectorAll(".save-btn.is-saved").length;
+});
+
 // PART D: FILTER AND SEARCH
 // - Two state variables: activeCategory and query.
 // - One update() function: filter the items, draw them, update #count.
