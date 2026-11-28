@@ -35,20 +35,20 @@ show(ticketLabel(70));
 let arr = ["1", "2", "3", "4", "5"];
 show(arr.length);
 
-for (item of arr) {
+for (const item of arr) {
   show(item);
 }
 
 // Task 4: Array of objects
 
-for (item of items) {
+for (const item of items) {
   show(`${item.title}: $${item.price}`);
 }
 
 // Task 5: Function with a loop (totalPrice)
 function totalPrice(items) {
   let total = 0;
-  for (item of items) {
+  for (const item of items) {
     total += item.price;
   }
   return total;

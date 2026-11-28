@@ -14,13 +14,12 @@ pageTitle.textContent = "New title";
 
 const noteBtn = document.querySelector("#noteBtn");
 
+// Toggle visibility of the welcome note and update button.
 function toggleHideNote() {
   const note = document.querySelector("#note");
-  const shown = note.getAttribute("class") !== "d-none";
-  note.setAttribute("class", shown ? "d-none" : "hiiii");
-  noteBtn.textContent = shown ? "Show note" : "Hide note";
-  noteBtn.setAttribute("aria-pressed", shown);
-  note.setAttribute("aria-expanded", !shown);
+  const isHidden = note.classList.toggle("d-none");
+  noteBtn.textContent = isHidden ? "Show note" : "Hide note";
+  noteBtn.setAttribute("aria-expanded", !isHidden);
 }
 
 if (noteBtn) {
@@ -29,6 +28,7 @@ if (noteBtn) {
 
 const themeBtn = document.querySelector("#themeBtn");
 
+// Switch between light and dark theme.
 function toggleDarkMode() {
   const root = document.documentElement;
   const goDark = root.getAttribute("data-bs-theme") !== "dark";
@@ -51,12 +51,14 @@ if (themeBtn) {
 // - Save buttons toggle is-saved, the text Save / Saved and aria-pressed.
 //   #savedCount always shows how many items are saved.
 
+// Create a formatted label from a value.
 function priceLabel(price) {
   if (price === 0) return "Free";
   else if (price < 5) return "Under $5";
   else return `$${price}`;
 }
 
+// Build a string for a single menu item card.
 function cardHTML(item) {
   return `
     <div class="col-12 md:col-6 lg:col-4">
