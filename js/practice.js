@@ -40,14 +40,8 @@ for (item of arr) {
 }
 
 // Task 4: Array of objects
-let obj_arr = [
-  { title: "coffee", category: "drink", price: 50 },
-  { title: "water", category: "drink", price: 0 },
-  { title: "bagel", category: "food", price: 500 },
-  { title: "brick", category: "food", price: 34 },
-];
 
-for (item of obj_arr) {
+for (item of items) {
   show(`${item.title}: $${item.price}`);
 }
 
@@ -60,4 +54,4 @@ function totalPrice(items) {
   return total;
 }
 
-show(`$${totalPrice(obj_arr)}`);
+show(`$${totalPrice(items)}`);
