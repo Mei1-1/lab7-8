@@ -9,6 +9,38 @@
 // - Dark mode button (#themeBtn): switch data-bs-theme on <html>
 //   between "light" and "dark", change its text, and update aria-pressed.
 
+const pageTitle = document.querySelector("#pageTitle");
+pageTitle.textContent = "New title";
+
+const noteBtn = document.querySelector("#noteBtn");
+
+function toggleHideNote() {
+  const note = document.querySelector("#note");
+  const shown = noteBtn.getAttribute("class") !== "d-none";
+  note.setAttribute("class", shown ? "d-none" : "hiiii");
+  noteBtn.textContent = shown ? "Show note" : "Hide note";
+  noteBtn.setAttribute("aria-pressed", shown);
+  note.setAttribute("aria-expanded", !shown);
+}
+
+if (noteBtn) {
+  noteBtn.addEventListener("click", toggleHideNote);
+}
+
+const themeBtn = document.querySelector("#themeBtn");
+
+function toggleDarkMode() {
+  const root = document.documentElement;
+  const goDark = root.getAttribute("data-bs-theme") !== "dark";
+  root.setAttribute("data-bs-theme", goDark ? "dark" : "light");
+  themeBtn.textContent = goDark ? "Light mode" : "Dark mode";
+  themeBtn.setAttribute("aria-pressed", goDark);
+}
+
+if (themeBtn) {
+  themeBtn.addEventListener("click", toggleDarkMode);
+}
+
 // PART C: CARDS FROM THE ARRAY
 // - priceLabel(price): "Free" if 0, "Under $5" if less than 5, else "$" + price.
 // - cardHTML(item): returns the HTML for one card
